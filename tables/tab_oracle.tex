@@ -1,0 +1,21 @@
+\begin{table}[!t]
+\centering
+\caption{HaluEval-QA with oracle context (gold passage + two distractors), the in-domain setting that matches the fine-tuning format. Fine-tuned systems are means over three seeds (largest seed SD 0.034).}
+\label{tab:oracle}
+\setlength{\tabcolsep}{3pt}
+\footnotesize
+\begin{tabular}{l ccccc}
+\toprule
+System & Cov. & Hal.$\downarrow$ & SelAcc$\uparrow$ & AURC$\downarrow$ & F1$\uparrow$ \\
+\midrule
+S4 R & 0.809 & 0.172 & 0.787 & 0.235 & 0.362 \\
+S5 R + V & 0.495 & 0.095 & 0.808 & 0.211 & 0.218 \\
+S6 R + F & 0.989 & 0.160 & 0.838 & 0.169 & 0.864 \\
+S7 R + F + V & 0.787 & 0.122 & 0.845 & 0.151 & 0.690 \\
+B5 R + log-prob gate & 0.694 & 0.130 & 0.813 & 0.173 & 0.314 \\
+B6 R + self-consist. & 0.678 & 0.120 & 0.823 & 0.210 & 0.331 \\
+A1 R + F (no abstention) & 1.000 & 0.152 & 0.848 & 0.150 & 0.885 \\
+A2 R + F (no abst.) + V & 0.835 & 0.122 & 0.854 & 0.147 & 0.743 \\
+\bottomrule
+\end{tabular}
+\end{table}

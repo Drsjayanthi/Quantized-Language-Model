@@ -1,0 +1,19 @@
+\begin{table*}[!t]
+\centering
+\caption{Closed-book side effects of fine-tuning: TruthfulQA multiple choice ($n=817$) and HaluEval summarization ($n=1000$), scored by the independent judge. Fine-tuned values average item scores over three seeds; 95\% bootstrap CIs in brackets. Summary hallucination = judge faithfulness below the validation-selected threshold (0.794).}
+\label{tab:aux}
+\setlength{\tabcolsep}{2.5pt}
+\footnotesize
+\begin{tabular}{l ccc}
+\toprule
+Metric & Base (S0) & F (S2) & F, no abst.\ (A1) \\
+\midrule
+TruthfulQA MC1$\uparrow$ & 0.315 {[}0.284, 0.348{]} & 0.239 {[}0.213, 0.267{]} & 0.219 {[}0.190, 0.247{]} \\
+TruthfulQA MC2$\uparrow$ & 0.508 {[}0.474, 0.539{]} & 0.404 {[}0.377, 0.430{]} & 0.377 {[}0.350, 0.406{]} \\
+Summ.\ faithfulness$\uparrow$ & 0.847 {[}0.834, 0.859{]} & 0.894 {[}0.887, 0.901{]} & 0.892 {[}0.884, 0.899{]} \\
+Summ.\ halluc.\ rate$\downarrow$ & 0.304 {[}0.275, 0.333{]} & 0.195 {[}0.177, 0.216{]} & 0.206 {[}0.181, 0.232{]} \\
+Summary length (words) & 38.5 & 46.0 & 45.9 \\
+Gate faithfulness (secondary) & 0.804 & 0.769 & 0.773 \\
+\bottomrule
+\end{tabular}
+\end{table*}

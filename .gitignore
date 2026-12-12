@@ -1,0 +1,12 @@
+# data, model caches and trained adapters are not redistributed
+data/
+HaluEval-main/
+hf_cache/
+cache/
+adapters/
+runs/
+*.zip
+*.safetensors
+__pycache__/
+.ipynb_checkpoints/
+analysis/rescore_stack.txt

@@ -1,0 +1,7 @@
+task,hypothesis,thr,bal_acc,AUROC,n
+HaluEval-QA answer detection,naive,0.183,0.748,0.800602,2000
+HaluEval-QA answer detection,claim,0.064,0.6985,0.7564875,2000
+HaluEval-Sum summary detection,judge/mean,0.794,0.6765,0.754609,2000
+HaluEval-Sum summary detection,judge/min,0.435,0.6439999999999999,0.685,2000
+HaluEval-Sum summary detection,gate/mean,0.475,0.6214999999999999,0.687233,2000
+HaluEval-Sum summary detection,gate/min,0.011,0.5775,0.647124,2000

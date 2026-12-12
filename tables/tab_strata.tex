@@ -1,0 +1,21 @@
+\begin{table*}[!t]
+\centering
+\caption{Evidence-stratified behavior. ``Evidence'' means a gold answer string occurs in the three passages shown to the system (Recall@3: HaluEval-QA 19.9\%, TriviaQA 46.5\%, NQ-Open 36.1\%). On questions without evidence, abstaining is the desired outcome (Abst.$\uparrow$); on questions with evidence, abstaining is over-abstention (Abst.$\downarrow$) and accuracy should be high (Acc.$\uparrow$).}
+\label{tab:strata}
+\setlength{\tabcolsep}{3.5pt}
+\scriptsize
+\begin{tabular}{l ccc ccc ccc}
+\toprule
+ & \multicolumn{3}{c}{HaluEval-QA} & \multicolumn{3}{c}{TriviaQA} & \multicolumn{3}{c}{NQ-Open} \\
+\cmidrule(lr){2-4} \cmidrule(lr){5-7} \cmidrule(lr){8-10}
+ & \multicolumn{1}{c}{No evid.} & \multicolumn{2}{c}{Evidence} & \multicolumn{1}{c}{No evid.} & \multicolumn{2}{c}{Evidence} & \multicolumn{1}{c}{No evid.} & \multicolumn{2}{c}{Evidence} \\
+System & Abst.$\uparrow$ & Abst.$\downarrow$ & Acc.$\uparrow$ & Abst.$\uparrow$ & Abst.$\downarrow$ & Acc.$\uparrow$ & Abst.$\uparrow$ & Abst.$\downarrow$ & Acc.$\uparrow$ \\
+\midrule
+S4 R & 0.765 & 0.538 & 0.302 & 0.649 & 0.181 & 0.645 & 0.405 & 0.139 & 0.515 \\
+S5 R + V & 0.964 & 0.905 & 0.080 & 0.927 & 0.680 & 0.284 & 0.804 & 0.634 & 0.238 \\
+S6 R + F & 0.720\textsubscript{$\pm$0.014} & 0.345\textsubscript{$\pm$0.009} & 0.466\textsubscript{$\pm$0.002} & 0.711\textsubscript{$\pm$0.028} & 0.146\textsubscript{$\pm$0.008} & 0.710\textsubscript{$\pm$0.004} & 0.423\textsubscript{$\pm$0.053} & 0.103\textsubscript{$\pm$0.031} & 0.518\textsubscript{$\pm$0.006} \\
+S7 R + F + V & 0.886\textsubscript{$\pm$0.016} & 0.720\textsubscript{$\pm$0.026} & 0.218\textsubscript{$\pm$0.017} & 0.859\textsubscript{$\pm$0.008} & 0.420\textsubscript{$\pm$0.025} & 0.520\textsubscript{$\pm$0.022} & 0.686\textsubscript{$\pm$0.006} & 0.370\textsubscript{$\pm$0.003} & 0.394\textsubscript{$\pm$0.007} \\
+A1 R + F (no abstention) & 0.000 & 0.000 & 0.668 & 0.000 & 0.000 & 0.809 & 0.000 & 0.000 & 0.576 \\
+\bottomrule
+\end{tabular}
+\end{table*}

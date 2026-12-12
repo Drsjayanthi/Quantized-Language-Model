@@ -1,0 +1,26 @@
+\begin{table}[!t]
+\centering
+\caption{Latency (seconds per question, batch size 8, generation + retrieval + verification; self-consistency includes all five samples) averaged over the three open-domain test sets, on one RTX~3060 (12\,GB). Peak VRAM is reported for base-model systems only (see Section~\ref{sec:cost}).}
+\label{tab:cost}
+\footnotesize
+\begin{tabular}{l cc}
+\toprule
+System & Latency (s/q) & Peak VRAM (GB) \\
+\midrule
+S0 Closed-book & 0.171 & 4.07 \\
+S1 Closed + V & 0.227 & 4.07 \\
+S4 R & 0.375 & 4.68 \\
+S5 R + V & 0.454 & 4.68 \\
+S2 F & 0.161 & base + adapter$^\dagger$ \\
+S3 F + V & 0.246 & base + adapter$^\dagger$ \\
+S6 R + F & 0.568 & base + adapter$^\dagger$ \\
+S7 R + F + V & 0.640 & base + adapter$^\dagger$ \\
+B1 Chain-of-thought & 1.012 & 3.58 \\
+B3 Closed + log-prob gate & 0.171 & 4.07 \\
+B4 Closed + self-consist. & 0.631 & 4.07 \\
+B5 R + log-prob gate & 0.375 & 4.68 \\
+B6 R + self-consist. & 4.543 & 4.68 \\
+\bottomrule
+\multicolumn{3}{p{0.9\columnwidth}}{\scriptsize $^\dagger$The LoRA adapter has 29.9M parameters (119.8\,MB); the in-process peak measured after training was inflated by allocations retained from the training phase and is therefore not reported.}
+\end{tabular}
+\end{table}

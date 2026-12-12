@@ -1,0 +1,14 @@
+system,thr,rule,val_answered,val_coverage,val_risk
+base/closed/nli,0.4748449921607971,youden-fallback (target risk not reachable),266,0.11166666666666666,0.3731343283582089
+base/rag/nli,0.845233678817749,youden-fallback (target risk not reachable),392,0.21666666666666667,0.42307692307692313
+base/closed/lp,-0.021780693903565407,risk,266,0.045,0.18518518518518523
+base/closed/sc,1.0,youden-fallback (target risk not reachable),266,0.245,0.41496598639455784
+base/rag/lp,-0.12293727695941925,youden-fallback (target risk not reachable),392,0.4266666666666667,0.484375
+base/rag/sc,1.0,youden-fallback (target risk not reachable),392,0.455,0.4945054945054945
+ft42/closed/nli,0.12836110591888428,youden-fallback (target risk not reachable),434,0.24333333333333335,0.5136986301369864
+ft42/rag/nli,0.1738281548023224,youden-fallback (target risk not reachable),401,0.355,0.5211267605633803
+ft43/closed/nli,0.18723323941230774,youden-fallback (target risk not reachable),347,0.18666666666666668,0.4464285714285714
+ft43/rag/nli,0.061319317668676376,youden-fallback (target risk not reachable),354,0.39666666666666667,0.5
+ft44/closed/nli,0.2805916965007782,youden-fallback (target risk not reachable),373,0.15833333333333333,0.42105263157894735
+ft44/rag/nli,0.12836110591888428,youden-fallback (target risk not reachable),371,0.37,0.5
+noabst42/rag/nli,0.06134827807545662,youden-fallback (target risk not reachable),600,0.5316666666666666,0.5924764890282131

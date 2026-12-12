@@ -1,0 +1,37 @@
+\begin{table*}[!t]
+\centering
+\caption{Verifier hypothesis ablation: LLM-rewritten claim (as in all main results) versus the plain ``question answer'' concatenation, scored by the same gate on the same answers and passages. The threshold of each variant is tuned on the same validation sets with the same rule. AURC and AUROC$_{\mathrm{ans}}$ are threshold-free; $\Delta$AURC $=$ plain $-$ claim with 95\% paired bootstrap CI (negative favors the plain hypothesis); bold marks CIs that exclude zero. Fine-tuned systems are averaged over three seeds.}
+\label{tab:naive}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llcccccccc}
+\toprule
+ & & \multicolumn{2}{c}{Coverage} & \multicolumn{2}{c}{Hal.\ rate} & \multicolumn{2}{c}{AUROC$_{\mathrm{ans}}$} & \multicolumn{2}{c}{AURC} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+Sys. & Dataset & claim & plain & claim & plain & claim & plain & claim & plain\,/\,$\Delta$ [95\% CI] \\
+\midrule
+S1 & HaluEval & 0.029 & 0.056 & 0.020 & 0.039 & 0.579 & 0.571 & 0.868 & 0.867\,/\,$-$0.002 [$-$0.017, 0.013] \\
+ & TriviaQA & 0.150 & 0.215 & 0.034 & 0.060 & 0.666 & 0.674 & 0.447 & 0.449\,/\,0.002 [$-$0.012, 0.015] \\
+ & NQ-Open & 0.090 & 0.141 & 0.048 & 0.089 & 0.618 & 0.627 & 0.768 & 0.768\,/\,0.000 [$-$0.011, 0.011] \\
+\midrule
+S3 & HaluEval & 0.126 & 0.119 & 0.071 & 0.069 & 0.609 & 0.605 & 0.679 & 0.670\,/\,$-$0.009 [$-$0.031, 0.014] \\
+ & TriviaQA & 0.255 & 0.246 & 0.070 & 0.072 & 0.691 & 0.730 & 0.370 & 0.363\,/\,$-$0.007 [$-$0.021, 0.007] \\
+ & NQ-Open & 0.171 & 0.149 & 0.106 & 0.099 & 0.670 & 0.652 & 0.740 & 0.746\,/\,0.005 [$-$0.008, 0.017] \\
+\midrule
+S5 & HaluEval & 0.048 & 0.153 & 0.031 & 0.108 & 0.662 & 0.574 & 0.809 & 0.833\,/\,\textbf{0.023 [0.005, 0.040]} \\
+ & Oracle & 0.495 & 0.697 & 0.095 & 0.143 & 0.547 & 0.550 & 0.211 & 0.200\,/\,$-$0.011 [$-$0.033, 0.010] \\
+ & TriviaQA & 0.188 & 0.370 & 0.052 & 0.133 & 0.680 & 0.632 & 0.419 & 0.451\,/\,\textbf{0.032 [0.013, 0.053]} \\
+ & NQ-Open & 0.257 & 0.471 & 0.168 & 0.326 & 0.605 & 0.543 & 0.687 & 0.719\,/\,\textbf{0.032 [0.012, 0.053]} \\
+\midrule
+S7 & HaluEval & 0.147 & 0.009 & 0.087 & 0.006 & 0.613 & 0.562 & 0.734 & 0.757\,/\,\textbf{0.023 [0.004, 0.040]} \\
+ & Oracle & 0.787 & 0.190 & 0.122 & 0.019 & 0.539 & 0.604 & 0.151 & 0.124\,/\,\textbf{$-$0.027 [$-$0.050, $-$0.003]} \\
+ & TriviaQA & 0.345 & 0.051 & 0.094 & 0.008 & 0.665 & 0.655 & 0.383 & 0.379\,/\,$-$0.004 [$-$0.021, 0.014] \\
+ & NQ-Open & 0.428 & 0.032 & 0.282 & 0.019 & 0.632 & 0.582 & 0.683 & 0.705\,/\,0.021 [$-$0.002, 0.043] \\
+\midrule
+A2 & HaluEval & 0.335 & 0.348 & 0.218 & 0.263 & 0.655 & 0.510 & 0.667 & 0.753\,/\,\textbf{0.086 [0.053, 0.119]} \\
+ & Oracle & 0.835 & 0.784 & 0.122 & 0.111 & 0.530 & 0.562 & 0.147 & 0.132\,/\,$-$0.016 [$-$0.041, 0.009] \\
+ & TriviaQA & 0.519 & 0.465 & 0.222 & 0.202 & 0.694 & 0.662 & 0.400 & 0.416\,/\,0.016 [$-$0.009, 0.042] \\
+ & NQ-Open & 0.554 & 0.372 & 0.391 & 0.254 & 0.683 & 0.623 & 0.681 & 0.716\,/\,\textbf{0.034 [0.007, 0.060]} \\
+\bottomrule
+\end{tabular}
+\end{table*}
