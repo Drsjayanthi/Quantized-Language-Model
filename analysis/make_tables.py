@@ -94,7 +94,7 @@ def contrasts_table():
     C = pd.read_csv(OUT + "/planned_contrasts.csv")
     def sname(x): return x.split()[0]
     L = ["\\begin{table*}[!t]", "\\centering",
-         "\\caption{Planned paired contrasts (A minus B; negative $\\Delta$Hal.\\ and $\\Delta$AURC favor A). $\\Delta$Hal.\\ and $\\Delta$Cov.\\ in percentage points; $\\Delta$AURC with 95\\% paired bootstrap CIs (1000 resamples). $\\Delta$Hal.\\ is tested with an exact McNemar test on the per-item hallucination indicator (first seed), Holm-adjusted over all 45 contrasts; $^\\dagger$ = not significant ($p_{\\mathrm{Holm}}\\geq 0.05$), all other $\\Delta$Hal.\\ have $p_{\\mathrm{Holm}}<0.05$.}",
+         "\\caption{Planned paired contrasts (A minus B; negative $\\Delta$Hal.\\ and $\\Delta$AURC favor A). $\\Delta$Hal.\\ and $\\Delta$Cov.\\ in percentage points; $\\Delta$AURC with 95\\% paired bootstrap CIs (1000 resamples). All contrasts use the first fine-tuning seed. $\\Delta$Hal.\\ is tested with an exact McNemar test on the per-item hallucination indicator (first seed), Holm-adjusted over all 45 contrasts; $^\\dagger$ = not significant ($p_{\\mathrm{Holm}}\\geq 0.05$), all other $\\Delta$Hal.\\ have $p_{\\mathrm{Holm}}<0.05$.}",
          "\\label{tab:contrasts}", "\\setlength{\\tabcolsep}{3pt}", "\\scriptsize",
          "\\begin{tabular}{ll " + " ".join(["rrc"] * 3) + "}", "\\toprule",
          " & & " + " & ".join([f"\\multicolumn{{3}}{{c}}{{{d}}}" for d in ["HaluEval-QA", "TriviaQA", "NQ-Open"]]) + " \\\\",
