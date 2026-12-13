@@ -149,9 +149,9 @@ def cost_table():
          "\\label{tab:cost}", "\\footnotesize", "\\begin{tabular}{l cc}", "\\toprule", "System & Latency (s/q) & Peak VRAM (GB) \\\\", "\\midrule"]
     for s in systems:
         q = R[(R.system == s) & R.dataset.isin(["HaluEval-QA", "TriviaQA", "NQ-Open"])]
-        v = f"{q.vram.mean():.2f}" if not s.startswith(("S2", "S3", "S6", "S7")) else "base + adapter$^\\dagger$"
+        v = f"{q.vram.mean():.2f}" if not s.startswith(("S2", "S3", "S6", "S7")) else "base + adapter\\textsuperscript{a}"
         L.append(f"{LAB[s]} & {q.lat.mean():.3f} & {v} \\\\")
-    L += ["\\bottomrule", "\\multicolumn{3}{p{0.9\\columnwidth}}{\\scriptsize $^\\dagger$The LoRA adapter has 29.9M parameters (119.8\\,MB); the in-process peak measured after training was inflated by allocations retained from the training phase and is therefore not reported.}", "\\end{tabular}", "\\end{table}"]
+    L += ["\\bottomrule", "\\multicolumn{3}{p{0.9\\columnwidth}}{\\scriptsize \\textsuperscript{a}The LoRA adapter has 29.9M parameters (119.8\\,MB); the in-process peak measured after training was inflated by allocations retained from the training phase and is therefore not reported.}", "\\end{tabular}", "\\end{table}"]
     open(TAB + "/tab_cost.tex", "w").write("\n".join(L))
 
 for fn in (main_table, oracle_table, strata_table, contrasts_table, instr_table, aux_table, cost_table): fn()

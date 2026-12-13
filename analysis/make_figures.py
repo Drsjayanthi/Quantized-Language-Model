@@ -106,7 +106,7 @@ def fig_tradeoff():
 # ---------- Fig. 4: factorial effects (3 outcomes) ----------
 def fig_effects():
     FE = pd.read_csv(OUT + "/factorial_effects.csv")
-    outs = [("halluc", "Hallucination rate (pp)"), ("correct", "Correct-answer rate (pp)"), ("AURCx100", "AURC $\\times$100")]
+    outs = [("halluc", "Hallucination rate (pp)"), ("correct", "Correct-answer rate (pp)"), ("AURCx100", "AURC (10$^{-2}$)")]
     effs = ["R", "F", "V", "RxF", "RxV", "FxV", "RxFxV"]; lab = ["R", "F", "V", "R$\\times$F", "R$\\times$V", "F$\\times$V", "R$\\times$F$\\times$V"]
     dcol = {"HaluEval-QA": C[0], "TriviaQA": C[1], "NQ-Open": C[2]}; dmk = {"HaluEval-QA": "o", "TriviaQA": "s", "NQ-Open": "^"}
     fig, axs = plt.subplots(1, 3, figsize=(7.16, 2.7), sharey=True)
