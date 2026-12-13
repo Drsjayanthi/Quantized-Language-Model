@@ -40,29 +40,42 @@ def risk_curve(r):
 
 # ---------- Fig. 1: study design / pipeline ----------
 def fig_pipeline():
-    fig, ax = plt.subplots(figsize=(7.16, 2.35)); ax.set_xlim(0, 100); ax.set_ylim(0, 32); ax.axis("off"); ax.grid(False)
-    def box(x, y, w, h, txt, fc="#ffffff", ec=AXIS, bold=False, fs=7):
-        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.25,rounding_size=1.2", fc=fc, ec=ec, lw=0.9))
-        ax.text(x + w / 2, y + h / 2, txt, ha="center", va="center", fontsize=fs, color=INK, weight="bold" if bold else "normal", linespacing=1.15)
-    def arr(x1, y1, x2, y2, ls="-"):
-        ax.annotate("", (x2, y2), (x1, y1), arrowprops=dict(arrowstyle="-|>", lw=0.9, color=INK2, linestyle=ls, shrinkA=0, shrinkB=0))
-    box(0.5, 13, 10, 6, "Question $q$", bold=True)
-    box(15, 22.5, 21, 7.5, "R: dense retrieval\nbge-small, top-3 of 1.50M\nWikipedia passages", fc="#cce3fd", ec=C[0])
-    box(15, 2, 21, 7.5, "Closed-book prompt\n(same system prompt with\nexplicit refusal option)", fc="#f9f9f9")
-    box(41, 10.5, 25, 11, "Generator\nQwen2.5-3B-Instruct (NF4, greedy)\nF: + QLoRA adapter (r=16) trained on\ngrounded QA, abstention, summaries", fc="#fde3d6", ec=C[1], fs=6.5)
-    box(70, 20.5, 29, 9.5, "V: claim rewrite (base weights)\n+ DeBERTa-v3-base NLI\nentailment vs. retrieved passages\n(max over passages)", fc="#ccf1e9", ec=C[2])
-    box(70, 2, 13.5, 8.5, "Answer\n(accepted)", fc="#ffffff")
-    box(85.5, 2, 13.5, 8.5, "Abstain\n(refusal or\nrejected)", fc="#ffffff")
-    arr(11, 17.5, 15, 26); arr(11, 14.5, 15, 6)
-    arr(36, 26, 40.6, 19.5); arr(36, 6, 40.6, 12.5)
-    arr(66.4, 19, 70, 23.5); arr(66.4, 12, 69.8, 7.5)
-    ax.text(68.3, 11.6, "V off", fontsize=6, color=INK2, ha="left")
-    arr(80, 20.5, 77, 10.5, "--"); arr(89, 20.5, 92, 10.5, "--")
-    ax.text(76.0, 15.4, "entail $\\geq\\tau$", fontsize=6, color=INK2, ha="right"); ax.text(91.2, 15.4, "$<\\tau$", fontsize=6, color=INK2, ha="left")
-    ax.plot([36.5, 36.5], [12, 20], color=INK2, lw=0.6, ls=":")
-    ax.text(25.5, 15.8, "R off  /  R on", fontsize=6, color=INK2, ha="center")
-    ax.text(50, 0.0, "2$\\times$2$\\times$2 factorial: every combination of R, F, V (systems S0-S7); $\\tau$ tuned on held-out validation questions only",
-            fontsize=6.5, color=INK2, ha="center")
+    fig, ax = plt.subplots(figsize=(7.16, 2.75)); ax.set_xlim(0, 100); ax.set_ylim(0, 40); ax.axis("off"); ax.grid(False)
+    def box(x, y, w, h, txt, fc="#ffffff", ec=AXIS, bold=False, fs=7, ls="-"):
+        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.25,rounding_size=1.2", fc=fc, ec=ec, lw=0.9, ls=ls))
+        ax.text(x + w / 2, y + h / 2, txt, ha="center", va="center", fontsize=fs, color=INK, weight="bold" if bold else "normal", linespacing=1.2)
+    def arr(x1, y1, x2, y2, ls="-", conn="arc3"):
+        ax.annotate("", (x2, y2), (x1, y1), arrowprops=dict(arrowstyle="-|>", lw=0.9, color=INK2, linestyle=ls, shrinkA=0, shrinkB=0,
+                                                         connectionstyle=conn))
+    def lab(x, y, t, ha="center", va="center"):
+        ax.text(x, y, t, fontsize=6.5, color=INK2, ha=ha, va=va, linespacing=1.15,
+                bbox=dict(boxstyle="square,pad=0.15", fc="white", ec="none"))
+    # boxes
+    box(0.3, 15, 9, 7, "Question $q$", bold=True)
+    box(12.5, 27.5, 21.5, 9.5, "R: dense retrieval\nbge-small-en-v1.5, top-3 of\n1.50M Wikipedia passages", fc="#cce3fd", ec=C[0], fs=6.5)
+    box(38, 13, 29.5, 11, "Generator\nQwen2.5-3B-Instruct (4-bit NF4, greedy);\nthe prompt offers a refusal sentence", fc="#fde3d6", ec=C[1], fs=6.5)
+    box(38, 0.8, 29.5, 7.2, "F (offline): QLoRA fine-tuning on grounded\nQA, abstention, and summaries (3 seeds)", fc="#fdf1e9", ec=C[1], ls="--", fs=6.2)
+    box(71.5, 25, 28, 12, "V: NLI verifier\n(q, answer) rewritten as a claim;\nDeBERTa-v3-base entailment per\npassage; conf = max over passages", fc="#ccf1e9", ec=C[2], fs=6.5)
+    box(71.5, 1.5, 12.5, 9, "Answer", fc="#ffffff", bold=True)
+    box(86.5, 1.5, 12.5, 9, "Abstain\n(model refusal\nor rejected)", fc="#ffffff")
+    # question paths
+    arr(9.5, 20.5, 12.3, 28)                         # q -> retrieval
+    arr(9.5, 17.5, 37.8, 17)                           # q -> generator (always)
+    lab(22, 17.25, "question (always)")
+    arr(34.2, 29, 37.8, 22.5)                         # passages -> generator if R=1
+    lab(33.8, 22.6, "R = 1: 3 passages\nin the prompt", ha="right")
+    # retrieval always feeds the verifier
+    ax.plot([23.25, 23.25, 85.5], [37.25, 39, 39], color=INK2, lw=0.9)
+    arr(85.5, 39, 85.5, 37.2)
+    lab(55, 39, "passages for V (always, also when R = 0)")
+    # adapter
+    arr(52.75, 8.2, 52.75, 12.8, "--"); lab(53.4, 10.5, "F = 1: adapter", ha="left")
+    # generator -> verifier / answer
+    arr(67.7, 21.5, 71.3, 27); lab(69.0, 26.2, "V = 1", ha="right")
+    arr(67.7, 15, 71.3, 8.5); lab(70.0, 13.2, "V = 0", ha="left")
+    # verifier decisions
+    arr(78.5, 24.8, 77.75, 10.7, "--"); lab(78.6, 17.5, "conf $\\geq\\tau$", ha="left")
+    arr(92, 24.8, 92.8, 10.7, "--"); lab(93.0, 17.5, "conf $<\\tau$", ha="left")
     save(fig, "fig1_pipeline")
 
 # ---------- Fig. 2: risk-coverage curves ----------

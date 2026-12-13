@@ -32,7 +32,7 @@ def main_table():
     ft = R[R.system.isin(["S2 FT", "S3 FT+V", "S6 RAG+FT", "S7 RAG+FT+V", ]) & R.dataset.isin(DS)].groupby(["system", "dataset"])
     mx = {c: ft[c].std(ddof=0).max() for c in ("coverage", "halluc", "sel_acc", "AURC")}
     L = ["\\begin{table*}[!t]", "\\centering",
-         "\\caption{Main results on the open-domain test sets ($n=1000$ each). Cov.\\ = coverage (answered fraction); Hal.\\ = hallucination rate (answered and wrong, over all questions); SelAcc = accuracy on answered questions; AURC = area under the risk--coverage curve. RFV gives the factorial cell. Fine-tuned systems (F = 1) are means over three seeds (largest seed SD: coverage %.3f, Hal.\\ %.3f, SelAcc %.3f, AURC %.3f); all other systems are deterministic. The best AURC within each block is in bold.}" % (mx["coverage"], mx["halluc"], mx["sel_acc"], mx["AURC"]),
+         "\\caption{Main results on the open-domain test sets ($n=1000$ each). Cov.\\ = coverage (answered fraction); Hal.\\ = hallucination rate (answered and wrong, over all questions); SelAcc = accuracy on answered questions; AURC = area under the risk--coverage curve. RFV gives the factorial cell. Fine-tuned systems (F = 1) are means over three seeds (largest seed SD: coverage %.3f, Hal.\\ %.3f, SelAcc %.3f, AURC %.3f); all other systems are deterministic.}" % (mx["coverage"], mx["halluc"], mx["sel_acc"], mx["AURC"]),
          "\\label{tab:main}", "\\setlength{\\tabcolsep}{3.2pt}", "\\footnotesize",
          "\\begin{tabular}{l c " + " ".join(["cccc"] * 3) + "}", "\\toprule",
          " & & " + " & ".join([f"\\multicolumn{{4}}{{c}}{{{d}}}" for d in DS]) + " \\\\",
